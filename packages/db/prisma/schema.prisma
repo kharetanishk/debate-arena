@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model DebateSession {
+  id           String          @id @default(cuid())
+  topic        String
+  userPosition String
+  createdAt    DateTime        @default(now())
+  endedAt      DateTime?
+  turns        DebateTurn[]
+  report       WeaknessReport?
+}
+
+model DebateTurn {
+  id        String        @id @default(cuid())
+  sessionId String
+  turnIndex Int
+  speaker   String
+  text      String
+  startedAt DateTime      @default(now())
+  endedAt   DateTime?
+  session   DebateSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+}
+
+model WeaknessReport {
+  id                     String        @id @default(cuid())
+  sessionId              String        @unique
+  summary                String
+  logicalFallacies       Json
+  missedCounterarguments Json
+  hesitationMoments      Json
+  overallScore           Int
+  session                DebateSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}

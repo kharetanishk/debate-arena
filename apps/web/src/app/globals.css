@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0f0f13;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  @apply text-zinc-100 antialiased;
+}
+
+/* ─────────── Avatar lip-sync ─────────── */
+@keyframes mouth-talk {
+  0%   { d: path("M 35 55 Q 50 55 65 55"); }
+  20%  { d: path("M 35 54 Q 50 63 65 54"); }
+  40%  { d: path("M 35 55 Q 50 58 65 55"); }
+  60%  { d: path("M 35 54 Q 50 67 65 54"); }
+  80%  { d: path("M 35 55 Q 50 60 65 55"); }
+  100% { d: path("M 35 55 Q 50 55 65 55"); }
+}
+
+.mouth-speaking {
+  animation: mouth-talk 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%      { opacity: 0.15; transform: scale(1.08); }
+}
+
+.avatar-ring {
+  animation: ring-pulse 1.4s ease-in-out infinite;
+}
+
+/* ─────────── Spotlight mode layout ─────────── */
+.personas-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.persona-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  transition:
+    flex 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.personas-container.normal-mode .persona-card {
+  flex: 1 1 0;
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+  z-index: 1;
+}
+
+.personas-container.normal-mode .persona-card:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.personas-container.spotlight-mode .persona-card {
+  flex: 0 0 18%;
+  opacity: 0.35;
+  filter: blur(1.5px) saturate(0.8);
+  transform: scale(0.94);
+  z-index: 1;
+}
+
+.personas-container.spotlight-mode .persona-card.spotlight-active {
+  flex: 0 0 64%;
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+  z-index: 50;
+  order: 2;
+}
+
+.personas-container.spotlight-mode .persona-card:not(.spotlight-active):first-of-type {
+  order: 1;
+}
+.personas-container.spotlight-mode .persona-card:not(.spotlight-active):last-of-type {
+  order: 3;
+}
+
+/* ─────────── Bubble entry (spotlight chat bubbles) ─────────── */
+@keyframes bubble-in-anim {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.bubble-in {
+  animation: bubble-in-anim 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* ─────────── Mic button — recording state ─────────── */
+@keyframes mic-ring-expand {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0;   }
+}
+
+.mic-ring-1 {
+  animation: mic-ring-expand 1s ease-out infinite;
+}
+
+.mic-ring-2 {
+  animation: mic-ring-expand 1s ease-out infinite;
+  animation-delay: 0.4s;
+}
+
+@keyframes mic-wave {
+  0%, 100% { height: 4px; }
+  50%      { height: 18px; }
+}
+
+.transcript-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.transcript-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.transcript-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.mic-wave-bar {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  animation: mic-wave ease-in-out infinite alternate;
+}
+
+@keyframes reply-all-shimmer {
+  0%   { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.reply-all-shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 65%
+  );
+  animation: reply-all-shimmer 2.8s ease-in-out infinite;
+}
+
+.reply-all-btn:active .reply-all-glow {
+  transform: scale(0.98);
+}
+
+/* ─────────── Scrollbars ─────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
